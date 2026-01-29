@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Whispering Dark</title>
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text&family=Special+Elite&display=swap" rel="stylesheet">
+  <!-- Horror Styles -->
+  <style>
+    body {
+      background-color: #050505;
+      color: #e2e2e2;
+      font-family: 'Crimson Text', serif;
+      overflow: hidden;
+    }
+    .horror-font {
+      font-family: 'Special Elite', cursive;
+    }
+    .crt::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.25) 50%),
+        linear-gradient(90deg, rgba(255,0,0,.06), rgba(0,255,0,.02), rgba(0,0,255,.06));
+      background-size: 100% 2px, 3px 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .glitch {
+      animation: glitch 1s infinite;
+    }
+    @keyframes glitch {
+      2%,64% { transform: translate(2px,0); }
+      4%,60% { transform: translate(-2px,0); }
+      62% { transform: translate(0,0) skew(5deg); }
+    }
+  </style>
+</head>
+<body class="crt flex items-center justify-center h-screen">
+  <div id="root" class="text-center"></div>
+  <!-- React + ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <!-- App Script -->
+  <script>
+    const { useState, useEffect } = React;
+    function App() {
+      const [flicker, setFlicker] = useState(false);
+      useEffect(() => {
+        const i = setInterval(() => setFlicker(f => !f), 1200);
+        return () => clearInterval(i);
+      }, []);
+      return React.createElement(
+        "div",
+        { className: "space-y-4" },
+        React.createElement(
+          "h1",
+          {
+            className:
+              "horror-font text-5xl text-red-600 " +
+              (flicker ? "glitch" : "")
+          },
+          "The Whispering Dark"
+        ),
+        React.createElement(
+          "p",
+          { className: "text-gray-400 max-w-md mx-auto" },
+          "You feel like something is watching you from the dark."
+        ),
+        React.createElement(
+          "button",
+          {
+            className:
+              "mt-6 px-6 py-3 bg-red-800 hover:bg-red-700 transition rounded text-black font-bold",
+            onClick: () => alert("The door creaks open...")
+          },
+          "ENTER"
+        )
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(
+      React.createElement(App)
+    );
+  </script>
+</body>
+</html>
